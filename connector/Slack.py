@@ -87,7 +87,7 @@ class Slack(Connector):
             return False
         self._connected = True
         await self.bootstrap_channels()
-        Logger.info('Slack Socket Mode connected.')
+        Logger.message('Slack Socket Mode connected.')
         return True
 
     async def gdo_disconnect(self, quit_message: str):
