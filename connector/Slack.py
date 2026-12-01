@@ -185,8 +185,9 @@ class Slack(Connector):
         channel = self._server.get_or_create_channel(channel_id, channel_name)
         # A message may arrive without the optional membership event.  Keep
         # the connector-wide and channel-local presence snapshots coherent.
-        await self._server.on_user_joined(user, channel)
-        await channel.on_user_joined(user)
+        if not Message.is_trigger_query(text):
+            await self._server.on_user_joined(user, channel)
+            await channel.on_user_joined(user)
         message = Message(text, Mode.render_markdown)
         message.env_server(self._server)
         message.env_user(user, True)
