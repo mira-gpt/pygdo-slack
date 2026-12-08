@@ -45,7 +45,7 @@ class module_slack(GDO_Module):
     def cfg_display_name(self) -> str:
         return self.get_config_val('slack_display_name')
 
-    def gdo_init(self):
+    def gdo_init_gdts(self):
         Connector.register(Slack)
 
     async def gdo_install(self):
